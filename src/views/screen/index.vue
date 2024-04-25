@@ -16,7 +16,7 @@ onMounted(() => {
 function getSocketMessage(message: any) {
   console.log('getSocketMessage', message);
   if (message === '{"type":"ping"}') {
-    console.log(true);
+    console.log('正常心跳');
   } else {
     msgList.value.push(JSON.parse(message))
   }
