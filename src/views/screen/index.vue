@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  initWebSocket
+  initWebSocket,
 } from '@/utils/websocket';
 import {
   listStudentTake
@@ -8,10 +8,19 @@ import {
 
 onMounted(() => {
   getList();
-  let protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
+  // let protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
   // initWebSocket(protocol + window.location.host + import.meta.env.VITE_APP_BASE_API + "/resource/websocket");
-  initWebSocket("ws://139.129.19.32:9300/resource/websocket");
+  initWebSocket("ws://139.129.19.32:9300/resource/websocket", getSocketMessage);
 });
+
+function getSocketMessage(message: any) {
+  console.log('getSocketMessage', message);
+  if (message === '{"type":"ping"}') {
+    console.log(true);
+  } else {
+    msgList.value.push(JSON.parse(message))
+  }
+}
 
 const msgList: any = ref([])
 /** 查询通知学生拿东西列表 */

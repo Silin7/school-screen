@@ -20,9 +20,11 @@
 
 import { getToken } from '@/utils/auth';
 import useNoticeStore from '@/store/modules/notice';
-import { ElNotification } from "element-plus";
+// import { ElNotification } from "element-plus";
 
 const { addNotice } = useNoticeStore();
+
+const receiveMessageLocal: any = ref(null);
 
 let socketUrl: any = ''; // socket地址
 let websocket: any = null; // websocket 实例
@@ -32,7 +34,8 @@ const HeartTimeOut = 10000; // 心跳超时时间 10000 = 10s
 let socketError = 0 as number; // 错误次数
 
 // 初始化socket
-export const initWebSocket = (url: any) => {
+export const initWebSocket = (url: any, receiveMessage: Function) => {
+  receiveMessageLocal.value = receiveMessage;
   if (import.meta.env.VITE_APP_WEBSOCKET === 'false') {
     return;
   }
@@ -100,7 +103,7 @@ export const sendSocketHeart = () => {
 export const reconnect = () => {
   if (socketError <= 2) {
     clearInterval(heartTime);
-    initWebSocket(socketUrl);
+    initWebSocket(socketUrl, receiveMessageLocal.value);
     socketError = socketError + 1;
     // eslint-disable-next-line prettier/prettier
     console.log('socket重连', socketError);
@@ -119,7 +122,8 @@ export const sendMsg = (data: any) => {
 // socket 接收数据
 export const websocketonmessage = () => {
   websocket.onmessage = function (e: any) {
-    console.log(e)
+    // console.log(e)
+    receiveMessageLocal.value(e.data);
     if (e.data.indexOf('heartbeat') > 0) {
       resetHeart();
     }
@@ -131,12 +135,6 @@ export const websocketonmessage = () => {
       read: false,
       time: new Date().toLocaleString()
     });
-    ElNotification({
-      title: '消息',
-      message: e.data,
-      type: 'success',
-      duration: 3000
-    })
     return e.data;
   };
 };
