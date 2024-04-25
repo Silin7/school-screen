@@ -8,7 +8,9 @@ import {
 
 onMounted(() => {
   getList();
-  initWebSocket('ws://2a55f78b.r24.cpolar.top');
+  let protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
+  // initWebSocket(protocol + window.location.host + import.meta.env.VITE_APP_BASE_API + "/resource/websocket");
+  initWebSocket("ws://139.129.19.32:9300/resource/websocket");
 });
 
 const msgList: any = ref([])
