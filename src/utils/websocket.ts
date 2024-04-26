@@ -41,6 +41,8 @@ export const initWebSocket = (url: any, receiveMessage: Function) => {
   }
   socketUrl = url;
   // 初始化 websocket
+  console.log("websocketUrl="+url)
+  console.log(socketUrl)
   websocket = new WebSocket(url + '?Authorization=Bearer ' + getToken() + '&clientid=' + import.meta.env.VITE_APP_CLIENT_ID);
   websocketonopen();
   websocketonmessage();

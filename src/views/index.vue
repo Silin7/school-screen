@@ -100,7 +100,8 @@ import { initWebSocket } from '@/utils/websocket';
 
 onMounted(() => {
   let protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
-  initWebSocket(protocol + window.location.host + import.meta.env.VITE_APP_BASE_API + "/resource/websocket");
+  // initWebSocket(protocol + window.location.host + import.meta.env.VITE_APP_BASE_API + "/resource/websocket");
+  // initWebSocket("ws://139.129.19.32:9300/resource/websocket");
 });
 
 const goTarget = (url:string) => {

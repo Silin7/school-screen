@@ -3,14 +3,15 @@ import {
   initWebSocket,
 } from '@/utils/websocket';
 import {
-  listStudentTake
+  listStudentTake,
+  getStudentTake
 } from '@/api/school/studentTake';
 
 onMounted(() => {
   getList();
-  // let protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
-  // initWebSocket(protocol + window.location.host + import.meta.env.VITE_APP_BASE_API + "/resource/websocket");
-  initWebSocket("ws://139.129.19.32:9300/resource/websocket", getSocketMessage);
+  let protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
+  initWebSocket(protocol + window.location.host + import.meta.env.VITE_APP_BASE_API + "/resource/websocket",getSocketMessage);
+  // initWebSocket("ws://139.129.19.32:9300/resource/websocket", getSocketMessage);
 });
 
 function getSocketMessage(message: any) {
@@ -18,11 +19,20 @@ function getSocketMessage(message: any) {
   if (message === '{"type":"ping"}') {
     console.log('正常心跳');
   } else {
-    msgList.value.push(JSON.parse(message))
+    getById(JSON.parse(message).id);
+    
   }
 }
 
 const msgList: any = ref([])
+
+const getById = async (id:string) => {
+  const res = await getStudentTake(id);
+  console.log(res)
+  console.log(res.data)
+  console.log(res.data.id)
+  msgList.value.push(res.data)
+}
 /** 查询通知学生拿东西列表 */
 const getList = async () => {
   const res = await listStudentTake({
