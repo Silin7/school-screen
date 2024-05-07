@@ -10,14 +10,14 @@ import useSettingsStore from '@/store/modules/settings';
 import usePermissionStore from '@/store/modules/permission';
 
 NProgress.configure({ showSpinner: false });
-const whiteList = ['/login', '/register', '/social-callback'];
+const whiteList = ['/studentLogin', '/register', '/social-callback'];
 
 router.beforeEach(async (to, from, next) => {
   NProgress.start();
   if (getToken()) {
     to.meta.title && useSettingsStore().setTitle(to.meta.title as string);
     /* has token*/
-    if (to.path === '/login') {
+    if (to.path === '/studentLogin') {
       next({ path: '/showAll/screen' });
       NProgress.done();
     } else if (whiteList.indexOf(to.path) !== -1) {
@@ -53,7 +53,7 @@ router.beforeEach(async (to, from, next) => {
       // 在免登录白名单，直接进入
       next();
     } else {
-      next(`/login?redirect=${to.fullPath}`); // 否则全部重定向到登录页
+      next(`/studentLogin?redirect=${to.fullPath}`); // 否则全部重定向到登录页
       NProgress.done();
     }
   }

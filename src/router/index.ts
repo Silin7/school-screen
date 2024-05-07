@@ -43,7 +43,7 @@ export const constantRoutes: RouteOption[] = [
     component: () => import('@/layout/components/SocialCallback/index.vue')
   },
   {
-    path: '/login',
+    path: '/studentLogin',
     component: () => import('@/views/login.vue'),
     hidden: true
   },
