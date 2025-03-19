@@ -1,7 +1,7 @@
 import { to } from 'await-to-js';
 import defAva from '@/assets/images/profile.jpg';
 import store from '@/store';
-import { getToken, removeToken, setToken } from '@/utils/auth';
+import { getToken, removeToken, setDataSourceName, setToken } from '@/utils/auth';
 import { login as loginApi, logout as logoutApi, getInfo as getUserInfo } from '@/api/login';
 import { LoginData } from '@/api/types';
 
@@ -22,8 +22,9 @@ export const useUserStore = defineStore('user', () => {
   const login = async (userInfo: LoginData): Promise<void> => {
     const [err, res] = await to(loginApi(userInfo));
     if (res) {
-      const data = res.data;
+      const data: any = res.data;
       setToken(data.access_token);
+      setDataSourceName(data.datasourcename);
       token.value = data.access_token;
       return Promise.resolve();
     }

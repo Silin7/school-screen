@@ -1,6 +1,6 @@
 import axios, { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { useUserStore } from '@/store/modules/user';
-import { getToken } from '@/utils/auth';
+import { getToken, getDataSourceName } from '@/utils/auth';
 import { tansParams, blobValidate } from '@/utils/ruoyi';
 import cache from '@/plugins/cache';
 import { HttpStatus } from '@/enums/RespEnum';
@@ -19,13 +19,14 @@ export const globalHeaders = () => {
   return {
     Authorization: 'Bearer ' + getToken(),
     clientid: import.meta.env.VITE_APP_CLIENT_ID,
-    dataSourceName: localStorage.getItem("tenantId") ? localStorage.getItem("tenantId") as string : 'slave'
+    dataSourceName: getDataSourceName()
+    // dataSourceName: localStorage.getItem("tenantId") ? localStorage.getItem("tenantId") as string : 'slave',
   };
 };
 
 axios.defaults.headers['Content-Type'] = 'application/json;charset=utf-8';
 axios.defaults.headers['clientid'] = import.meta.env.VITE_APP_CLIENT_ID;
-axios.defaults.headers['dataSourceName'] = localStorage.getItem("tenantId") ? localStorage.getItem("tenantId") as string : 'slave';
+axios.defaults.headers['dataSourceName'] = localStorage.getItem("Admin-DataSourceName") ? localStorage.getItem("Admin-DataSourceName") as string : 'slave';
 // 创建 axios 实例
 const service = axios.create({
   baseURL: import.meta.env.VITE_APP_BASE_API,
